@@ -1941,10 +1941,23 @@ if (quoteEl) {
     font-family: var(--mono); font-size: 0.65rem; color: var(--muted);
     letter-spacing: 0.05em;
   }
+  .sph-close {
+    position: absolute; top: 14px; right: 18px;
+    font-size: 22px; color: #888; cursor: pointer; line-height: 1;
+    background: none; border: none; font-family: inherit;
+  }
+  .sph-close:hover { color: var(--ink); }
+  .sph-skip {
+    display: block; margin-top: 14px; text-align: center;
+    font-family: var(--body); font-size: 0.8rem; color: var(--muted);
+    cursor: pointer; background: none; border: none; text-decoration: underline;
+  }
+  .sph-skip:hover { color: var(--ink); }
 </style>
 
 <div class="sph-overlay" id="sphOverlay" role="dialog" aria-modal="true" aria-label="Ajánlatkérés">
-  <div class="sph-box">
+  <div class="sph-box" style="position:relative">
+    <button class="sph-close" id="sphClose" aria-label="Bezárás">✕</button>
     <div class="sph-inner">
       <div class="sph-tag">Ingyenes ajánlat</div>
       <h2>Ne menj el<br>ajánlat nélkül!</h2>
@@ -1959,6 +1972,7 @@ if (quoteEl) {
         <span>✓ 1 munkanapon belül</span>
         <span>✓ Ingyenes</span>
       </div>
+      <button class="sph-skip" id="sphSkip">Nem kérek ajánlatot</button>
     </div>
   </div>
 </div>
@@ -1975,10 +1989,14 @@ if (quoteEl) {
     overlay.classList.add('active');
     sessionStorage.setItem(KEY, '1');
   }
+  function hide() { overlay.classList.remove('active'); }
   document.addEventListener('mouseleave', function(e) {
     if (e.clientY < 10) show();
   });
   setTimeout(show, 20000);
+  document.getElementById('sphClose').addEventListener('click', hide);
+  document.getElementById('sphSkip').addEventListener('click', hide);
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') hide(); });
 })();
 </script>
 
