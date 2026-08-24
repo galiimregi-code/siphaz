@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SIP Ház — Tervezés, Gyártás, Kivitelezés | SIPHAZ.hu</title>
+<meta name="description" content="Energiatakarékos SIP panel házak tervezése, gyártása és kulcsrakész kivitelezése. A+++ energiaosztály, tűzálló szerkezet, fix áron, garanciával. GV Group – Debrecen, Kelet-Magyarország.">
+<meta name="keywords" content="SIP ház, SIP panel, energiatakarékos ház, könnyűszerkezetes ház, kulcsrakész ház, A+++ energiaosztály, Debrecen, Kelet-Magyarország, GV Group">
+<link rel="canonical" href="https://siphaz.hu/">
+<meta property="og:title" content="SIP Ház tervezés és kivitelezés | SIPHAZ.hu">
+<meta property="og:description" content="Prémium SIP panel házak fix áron, garanciával. A+++ energiaosztály. GV Group Debrecen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://siphaz.hu/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&w=1200&q=80">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700;800;900&family=Libre+Franklin:ital,wght@0,300;0,400;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700;800;900&family=Libre+Franklin:ital,wght@0,300;0,400;0,600;1,400&family=Space+Mono:wght@400;700&display=swap"></noscript>
+
+<style>
+/* ── DESIGN TOKENS ─────────────────────────────────────── */
+:root {
+  --bg:      #FFFFFF;
+  --ink:     #0A0A0A;
+  --red:     #D42B1E;
+  --red-d:   #A82016;
+  --light:   #F4F3F0;
+  --surface: #EEECEA;
+  --muted:   #7A7A74;
+  --border:  #D6D3CC;
+  --serif:   'League Spartan', sans-serif;
+  --body:    'Libre Franklin', sans-serif;
+  --mono:    'Space Mono', monospace;
+  --max:     1280px;
+  --pad:     clamp(20px, 5vw, 80px);
+}
+
+/* ── RESET ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ── TYPOGRAPHY ────────────────────────────────────────── */
+.display {
+  font-family: var(--serif);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.h1 { font-size: clamp(3.5rem, 9vw, 9.5rem); }
+.h2 { font-size: clamp(2.5rem, 5vw, 5rem); line-height: 0.95; }
+.h3 { font-size: clamp(1.4rem, 2.5vw, 2rem); font-family: var(--serif); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+.tag {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag-red { color: var(--red); }
+.lead { font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 400; line-height: 1.75; color: #3A3A34; }
+.rule { height: 1px; background: var(--ink); }
+.rule-muted { height: 1px; background: var(--border); }
+
+/* ── BUTTONS ───────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  transition: all 0.2s;
+  line-height: 1;
+}
+.btn-fill {
+  background: var(--ink);
+  color: var(--bg);
+}
+.btn-fill:hover { background: var(--red); border-color: var(--red); }
+.btn-red {
+  background: var(--red);
+  color: var(--bg);
+  border-color: var(--red);
+}
+.btn-red:hover { background: var(--red-d); border-color: var(--red-d); }
+.btn-out { background: transparent; color: var(--ink); }
+.btn-out:hover { background: var(--ink); color: var(--bg); }
+.btn-out-w {
+  background: transparent;
+  color: var(--bg);
+  border-color: var(--bg);
+}
+.btn-out-w:hover { background: var(--bg); color: var(--ink); }
+
+/* ── LAYOUT HELPERS ────────────────────────────────────── */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.sec { padding: clamp(60px, 10vw, 120px) 0; }
+
+/* ── SCROLL REVEAL ─────────────────────────────────────── */
+.rv {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.rv.in { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s !important; }
+.d2 { transition-delay: 0.2s !important; }
+.d3 { transition-delay: 0.3s !important; }
+.d4 { transition-delay: 0.4s !important; }
+.d5 { transition-delay: 0.5s !important; }
+
+/* ═══════════════════════════════════════════════════════ */
+/* ── NAV ────────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 2px solid var(--bg);
+  transition: border-color 0.3s;
+}
+.nav.scrolled { border-bottom-color: var(--ink); }
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  height: 68px;
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-logo span { color: var(--red); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta { display: flex; align-items: center; gap: 16px; }
+.nav-tel {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+.ham {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.ham span { display: block; width: 24px; height: 2px; background: var(--ink); transition: all 0.3s; }
+.mob-nav {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 99;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  border-top: 68px solid var(--bg);
+}
+.mob-nav.open { display: flex; }
+.mob-nav a {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+.mob-nav a:hover { color: var(--red); }
+
+/* ═══════════════════════════════════════════════════════ */
+/* ── HERO ───────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════ */
+.hero {
+  min-height: 100svh;
+  padding-top: 68px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(40px, 6vw, 80px) var(--pad) clamp(60px, 8vw, 100px);
+  background: var(--bg);
+  position: relative;
+  z-index: 2;
+}
+.hero-pre {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-pre::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--red);
+}
+.hero-h1 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(4rem, 9vw, 10rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin-bottom: 36px;
+}
+.hero-h1 em {
+  font-style: normal;
+  color: var(--red);
+  display: block;
+}
+.hero-desc {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: #3A3A34;
+  max-width: 480px;
+  margin-bottom: 44px;
+}
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-badge-row {
+  display: flex;
+  gap: 24px;
+  margin-top: 52px;
+  flex-wrap: wrap;
+}
+.hbadge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+}
+.hbadge-v {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--red);
+}
+.hbadge-l {
+  font-size: 0.72rem;
+  font-family: var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+.hero-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-right::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, var(--bg) 0%, transparent 40%);
+  pointer-events: none;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  writing-mode: vertical-rl;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bg);
+  z-index: 3;
+}
+.hero-scroll::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 60px;
+  background: rgba(255,255,255,0.5);
+  animation: scrollLine 2s infinite;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* ── TICKER ─────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════ */
+.ticker-wrap {
+  background: var(--red);
+  overflow: hidden;
+  padding: 18px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.ticker-track {
+  display: flex;
+  gap: 0;
+  animation: ticker 28s linear infinite;
+  width: max-content;
+}
+.ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 0 40px;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bg);
+  white-space: nowrap;
+}
+.ticker-item::after {
+  content: '◆';
+  font-size: 0.5rem;
+  opacity: 0.7;
+}
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* ── TECHNOLOGY ─────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════ */
+.tech-sec { background: var(--light); }
+.tech-hdr {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 72px;
+}
+.sec-num {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(5rem, 12vw, 14rem);
+  line-height: 1;
+  color: var(--border);
+  letter-spacing: -0.05em;
+  flex-shrink: 0;
+  user-select: none;
+  margin-top: -12px;
+}
+.tech-hdr-text { flex: 1; }
+.tech-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.tech-txt .lead { margin: 20px 0 36px; }
+
+/* Panel cross-section */
+.panel-viz {
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  padding: 32px;
+  position: relative;
+}
+.panel-viz-lbl {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.panel-layers {
+  display: flex;
+  gap: 0;
+  height: 140px;
+  overflow: hidden;
+}
+.pl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.pl.vis { opacity: 1; }
+.pl-mgo {
+  width: 18%;
+  background: var(--ink);
+  color: var(--bg);
+}
+.pl-eps {
+  flex: 1;
+  background: var(--red);
+  color: var(--bg);
+  transition-delay: 0.4s !important;
+}
+.pl-mgo2 {
+  width: 18%;
+  background: var(--ink);
+  color: var(--bg);
+  transition-delay: 0.8s !important;
+}
+.pl-name {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+}
+.pl-thick {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 0.85rem;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+}
+.panel-props {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+.pp {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--light);
+}
+.pp-ico { font-size: 1.1rem; flex-shrink: 0; }
+.pp-txt {}
+.pp-v {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.pp-l {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+.tech-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 60px;
+  border: 2px solid var(--ink);
+}
+.tc {
+  padding: 28px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  transition: background 0.3s;
+  cursor: default;
+}
+.tc:hover { background: var(--ink); color: var(--bg); }
+.tc:hover .tc-n { color: var(--red); }
+.tc:hover .tc-desc { color: rgba(255,255,255,0.7); }
+.tc-n {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--red);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  transition: color 0.3s;
+}
+.tc-ttl {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.tc-desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #4A4A44;
+  transition: color 0.3s;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* ── STATS BAR ───────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════ */
+.stats-sec {
+  background: var(--ink);
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+.stats-sec::before {
+  content: 'SIPHAZ';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(5rem, 15vw, 18rem);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.025);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+  z-index: 1;
+}
+.stat {
+  text-align: center;
+  padding: 0 32px;
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+.stat:last-child { border-right: none; }
+.stat-n {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--bg);
+}
+.stat-n .red { color: var(--red); }
+.stat-l {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-top: 10px;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* ── BENEFITS ────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════ */
+.ben-sec { background: var(--bg); }
+.ben-hdr {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 40px;
+  align-items: flex-start;
+  margin-bottom: 72px;
+}
+.ben-hdr-r {}
+.ben-hdr-r .lead { margin-top: 16px; max-width: 560px; }
+.ben-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 2px solid var(--ink);
+}
+.ben-card {
+  padding: 36px 32px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.ben-card:nth-child(3n) { border-right: none; }
+.ben-card:nth-child(n+4) { border-bottom: none; }
+.ben-card:hover { background: var(--light); }
+.ben-card::before {
+  content: attr(data-n);
+  position: absolute;
+  top: -10px;
+  right: 16px;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 5rem;
+  color: var(--border);
+  line-height: 1;
+  pointer-events: none;
+  transition: color 0.3s;
+}
+.ben-card:hover::before { color: rgba(212,43,30,0.1); }
+.ben-ico {
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+  display: block;
+}
+.ben-ttl {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+.ben-desc {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #4A4A44;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* ── PROCESS ─────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════ */
+.proc-sec { background: var(--light); }
+.proc-hdr {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 40px;
+  align-items: flex-start;
+  margin-bottom: 72px;
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+}
+.step {
+  background: var(--bg);
+  padding: 32px 24px 36px;
+  position: relative;
+  border-right: 1px solid var(--border);
+  transition: background 0.3s;
+}
+.step:last-child { border-right: none; }
+.step:hover { background: var(--ink); }
+.step:hover .step-ttl { color: var(--bg); }
+.step:hover .step-desc { color: rgba(255,255,255,0.6); }
+.step-n {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--border);
+  margin-bottom: 16px;
+  transition: color 0.3s;
+}
+.step:hover .step-n { color: var(--red); }
+.step-ttl {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+  transition: color 0.3s;
+}
+.step-desc {
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: #5A5A54;
+  transition: color 0.3s;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* ── HOUSES ──────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════ */
+.houses-sec { background: var(--bg); }
+.houses-hdr {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 60px;
+  gap: 24px;
+}
+.houses-hdr-l {}
+.houses-hdr-l .tag { margin-bottom: 12px; }
+.house-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: var(--ink);
+}
+.hcard {
+  background: var(--bg);
+  overflow: hidden;
+  position: relative;
+  border: 0;
+}
+.hcard-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  transition: transform 0.5s ease, filter 0.5s ease;
+  filter: grayscale(20%);
+}
+.hcard:hover .hcard-img {
+  transform: scale(1.04);
+  filter: grayscale(0%);
+}
+.hcard-body {
+  padding: 20px 20px 24px;
+  border-top: 2px solid var(--ink);
+}
+.hcard-name {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.hcard-meta {
+  display: flex;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.hcard-meta span { display: flex; align-items: center; gap: 4px; }
+.hcard-link {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.2s;
+}
+.hcard:hover .hcard-link { gap: 10px; }
+
+/* ═══════════════════════════════════════════════════════ */
+/* ── REFERENCES ──────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════ */
+.refs-sec {
+  background: var(--ink);
+  color: var(--bg);
+}
+.refs-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.refs-left {}
+.refs-left .tag { color: rgba(255,255,255,0.4); margin-bottom: 20px; }
+.refs-left .rule { background: rgba(255,255,255,0.15); margin: 32px 0; }
+.refs-quote {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-style: italic;
+  margin-bottom: 24px;
+}
+.refs-desc {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 36px;
+}
+.refs-loc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ref-loc {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+.ref-loc::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--red);
+  flex-shrink: 0;
+}
+.refs-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 4px;
+  height: 520px;
+}
+.rimg-w { overflow: hidden; }
+.rimg-w:first-child { grid-row: span 2; }
+.rimg-w img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  filter: grayscale(30%);
+}
+.rimg-w:hover img { transform: scale(1.04); filter: grayscale(0%); }
+
+/* ═══════════════════════════════════════════════════════ */
+/* ── CERTIFICATES ────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════ */
+.cert-sec { background: var(--light); }
+.cert-hdr { margin-bottom: 56px; }
+.cert-hdr .rule { margin-top: 16px; }
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 2px solid var(--ink);
+}
+.cert-card {
+  padding: 36px 28px;
+  border-right: 1px solid var(--border);
+  background: var(--bg);
+  transition: background 0.3s;
+}
+.cert-card:last-child { border-right: none; }
+.cert-card:hover { background: var(--ink); }
+.cert-card:hover .cert-ttl { color: var(--bg); }
+.cert-card:hover .cert-desc { color: rgba(255,255,255,0.6); }
+.cert-ico {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  display: block;
+}
+.cert-ttl {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+  transition: color 0.3s;
+}
+.cert-desc {
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* ── CTA ─────────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════ */
+.cta-sec {
+  background: var(--red);
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+}
+.cta-sec::before {
+  content: 'KÉRJEN\AAJÁNLATOT';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(4rem, 14vw, 18rem);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.06);
+  white-space: pre;
+  pointer-events: none;
+  user-select: none;
+  text-align: center;
+  line-height: 0.85;
+}
+.cta-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+.cta-inner .tag { color: rgba(255,255,255,0.6); margin-bottom: 24px; }
+.cta-h2 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--bg);
+  margin-bottom: 24px;
+}
+.cta-desc {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 44px;
+  line-height: 1.7;
+}
+.cta-btns {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.cta-tel {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--bg);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 0.2s;
+}
+.cta-tel:hover { opacity: 0.8; }
+.cta-tel-ico { font-size: 0.6em; opacity: 0.7; }
+
+/* ═══════════════════════════════════════════════════════ */
+/* ── CONTACT STRIP ───────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════ */
+.contact-strip {
+  background: var(--ink);
+  padding: 60px 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.citem {
+  padding: 0 40px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  color: var(--bg);
+}
+.citem:first-child { padding-left: 0; }
+.citem:last-child { border-right: none; }
+.citem-lbl {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 10px;
+}
+.citem-val {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+}
+.citem-val a { transition: color 0.2s; }
+.citem-val a:hover { color: var(--red); }
+
+/* ═══════════════════════════════════════════════════════ */
+/* ── FOOTER ──────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════ */
+.footer {
+  background: var(--ink);
+  border-top: 2px solid rgba(255,255,255,0.08);
+  padding: 48px 0;
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.footer-logo {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--bg);
+}
+.footer-logo span { color: var(--red); }
+.footer-links {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.footer-links a {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--bg); }
+.footer-socials {
+  display: flex;
+  gap: 16px;
+}
+.footer-socials a {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.footer-socials a:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: rgba(212,43,30,0.1);
+}
+.footer-copy {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.2);
+  text-transform: uppercase;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  margin-top: 8px;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-right { height: 50vw; min-height: 280px; }
+  .hero-right::after { display: none; }
+  .tech-grid { grid-template-columns: 1fr; gap: 48px; }
+  .tech-cards { grid-template-columns: 1fr 1fr; }
+  .house-grid { grid-template-columns: repeat(2, 1fr); }
+  .refs-inner { grid-template-columns: 1fr; gap: 48px; }
+  .refs-right { height: 320px; }
+  .cert-grid { grid-template-columns: 1fr 1fr; }
+  .cert-card:nth-child(2) { border-right: none; }
+  .cert-card:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .steps-grid { grid-template-columns: repeat(3, 1fr); }
+  .step:nth-child(3) { border-right: none; }
+  .step:nth-child(n+4) { border-top: 1px solid var(--border); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0; }
+  .stat:nth-child(2) { border-right: none; }
+  .stat:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,0.12); }
+  .contact-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .citem { border-right: none; padding: 0; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-tel { display: none; }
+  .nav-cta .btn { display: none; }
+  .ham { display: flex; }
+  .hero-h1 { font-size: clamp(3rem, 12vw, 5.5rem); }
+  .hero-badge-row { gap: 12px; }
+  .tech-hdr { flex-direction: column; gap: 16px; }
+  .sec-num { font-size: 5rem; }
+  .house-grid { grid-template-columns: 1fr 1fr; gap: 2px; }
+  .ben-grid { grid-template-columns: 1fr 1fr; }
+  .ben-card:nth-child(2n) { border-right: none; }
+  .ben-card:nth-child(n+5) { border-bottom: none; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .step:nth-child(2n) { border-right: none; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .cert-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; gap: 20px; }
+  .house-grid { grid-template-columns: 1fr; }
+  .proc-hdr { flex-direction: column; }
+  .ben-hdr { flex-direction: column; gap: 16px; }
+}
+@media (max-width: 480px) {
+  .ben-grid { grid-template-columns: 1fr; }
+  .ben-card { border-right: none !important; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .step { border-right: none !important; border-top: 1px solid var(--border); }
+  .step:first-child { border-top: none; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .cert-grid { grid-template-columns: 1fr; }
+  .cert-card { border-right: none; }
+  .refs-right { grid-template-columns: 1fr; grid-template-rows: repeat(3, 160px); }
+  .rimg-w:first-child { grid-row: span 1; }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "GV Group Befektető Kft.",
+  "description": "SIP panel házak tervezése, gyártása és kulcsrakész kivitelezése. A+++ energiaosztály, tűzálló szerkezet.",
+  "url": "https://siphaz.hu",
+  "telephone": "+36302699018",
+  "email": "info@gvgroup.hu",
+  "openingHours": ["Mo-Fr 08:00-16:00", "Sa 08:00-12:00"],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Bartók Béla u. 61.",
+    "addressLocality": "Debrecen",
+    "postalCode": "4031",
+    "addressCountry": "HU"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 47.5316,
+    "longitude": 21.6273
+  },
+  "sameAs": ["https://gvgroup.hu", "https://siphazdebrecen.hu"],
+  "areaServed": ["Debrecen", "Miskolc", "Nyíregyháza", "Kelet-Magyarország"]
+}
+</script>
+</head>
+
+<body>
+
+<!-- ════ NAV ════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">SIP<span>HAZ</span></a>
+    <ul class="nav-links">
+      <li><a href="#technologia">Technológia</a></li>
+      <li><a href="#elonyok">Előnyök</a></li>
+      <li><a href="#tipushazak">Típusházak</a></li>
+      <li><a href="#referenciak">Referenciák</a></li>
+    </ul>
+    <div class="nav-cta">
+      <span class="nav-tel">+36 30 269 9018</span>
+      <a href="tel:+36302699018" class="btn btn-red" style="padding:10px 20px;font-size:0.8rem">Hívjon most</a>
+    </div>
+    <button class="ham" id="ham" aria-label="Menü">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mob-nav" id="mobNav">
+  <a href="#technologia" onclick="closeMob()">Technológia</a>
+  <a href="#elonyok" onclick="closeMob()">Előnyök</a>
+  <a href="#tipushazak" onclick="closeMob()">Típusházak</a>
+  <a href="#referenciak" onclick="closeMob()">Referenciák</a>
+  <a href="tel:+36302699018" onclick="closeMob()" style="color:var(--red)">+36 30 269 9018</a>
+</div>
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-pre">GV Group · Debrecen · 2014 óta</div>
+    <h1 class="hero-h1">
+      A ház,<br>ami ötven<br><em>évre szól.</em>
+    </h1>
+    <p class="hero-desc">
+      SIP panel technológiával épített, A+++ energiaosztályú otthonok. Saját gyártásból, fix áron, garanciával. Kelet-Magyarország vezető SIP ház kivitelezője.
+    </p>
+    <div class="hero-btns">
+      <a href="tel:+36302699018" class="btn btn-red">Ingyenes konzultáció →</a>
+      <a href="#tipushazak" class="btn btn-out">Típusházak</a>
+    </div>
+    <div class="hero-badge-row">
+      <div class="hbadge">
+        <div>
+          <div class="hbadge-v">A+++</div>
+          <div class="hbadge-l">Energiaosztály</div>
+        </div>
+      </div>
+      <div class="hbadge">
+        <div>
+          <div class="hbadge-v">50+</div>
+          <div class="hbadge-l">Típusterv</div>
+        </div>
+      </div>
+      <div class="hbadge">
+        <div>
+          <div class="hbadge-v">10+</div>
+          <div class="hbadge-l">Év tapasztalat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80"
+         alt="Modern SIP panel ház – GV Group"
+         fetchpriority="high"
+         width="1400" height="1000">
+    <div class="hero-scroll">Görgessen</div>
+  </div>
+</section>
+
+<!-- ════ TICKER ════ -->
+<div class="ticker-wrap">
+  <div class="ticker-track" aria-hidden="true">
+    <div class="ticker-item">SIP Panel Technológia</div>
+    <div class="ticker-item">A+++ Energiaosztály</div>
+    <div class="ticker-item">Tűzálló Szerkezet</div>
+    <div class="ticker-item">Kulcsrakész Átadás</div>
+    <div class="ticker-item">Fix Ár · Garancia</div>
+    <div class="ticker-item">Saját Gyártás</div>
+    <div class="ticker-item">Passzívház Szint</div>
+    <div class="ticker-item">ÉMI Tanúsítvány</div>
+    <div class="ticker-item">SIP Panel Technológia</div>
+    <div class="ticker-item">A+++ Energiaosztály</div>
+    <div class="ticker-item">Tűzálló Szerkezet</div>
+    <div class="ticker-item">Kulcsrakész Átadás</div>
+    <div class="ticker-item">Fix Ár · Garancia</div>
+    <div class="ticker-item">Saját Gyártás</div>
+    <div class="ticker-item">Passzívház Szint</div>
+    <div class="ticker-item">ÉMI Tanúsítvány</div>
+  </div>
+</div>
+
+<!-- ════ TECHNOLOGY ════ -->
+<section class="tech-sec sec" id="technologia">
+  <div class="wrap">
+    <div class="tech-hdr rv">
+      <div class="sec-num">01</div>
+      <div class="tech-hdr-text">
+        <div class="tag tag-red">MASTERSIP Technológia</div>
+        <h2 class="h2 display" style="margin-top:10px">Nem mások<br>termékéből<br>dolgozunk.</h2>
+      </div>
+    </div>
+
+    <div class="tech-grid">
+      <div class="tech-txt rv d1">
+        <p class="lead">
+          Saját fejlesztésű, hatóságilag tanúsított SIP panel rendszerből építkezünk. A falak, a tető, a szigetelés — minden elem a mi rendszerünk. Egyetlen felelős, egyetlen garancia.
+        </p>
+        <a href="tel:+36302699018" class="btn btn-fill">Részletek kérése →</a>
+      </div>
+      <div class="rv d2">
+        <div class="panel-viz" id="pviz">
+          <div class="panel-viz-lbl">// SIP Panel · Keresztmetszet</div>
+          <div class="panel-layers">
+            <div class="pl pl-mgo" id="pl1">
+              <span class="pl-thick">12 mm</span>
+              <span class="pl-name">MgO Tábla</span>
+            </div>
+            <div class="pl pl-eps" id="pl2">
+              <span class="pl-thick">150 mm</span>
+              <span class="pl-name">EPS Mag</span>
+            </div>
+            <div class="pl pl-mgo2" id="pl3">
+              <span class="pl-thick">12 mm</span>
+              <span class="pl-name">MgO Tábla</span>
+            </div>
+          </div>
+          <div class="panel-props">
+            <div class="pp">
+              <span class="pp-ico">🔥</span>
+              <div class="pp-txt">
+                <div class="pp-v">REI 60</div>
+                <div class="pp-l">Tűzállóság</div>
+              </div>
+            </div>
+            <div class="pp">
+              <span class="pp-ico">❄️</span>
+              <div class="pp-txt">
+                <div class="pp-v">0.14 W/m²K</div>
+                <div class="pp-l">Hőátbocsátás</div>
+              </div>
+            </div>
+            <div class="pp">
+              <span class="pp-ico">💧</span>
+              <div class="pp-txt">
+                <div class="pp-v">IPX5</div>
+                <div class="pp-l">Vízálló</div>
+              </div>
+            </div>
+            <div class="pp">
+              <span class="pp-ico">🏛️</span>
+              <div class="pp-txt">
+                <div class="pp-v">ÉMI + CE</div>
+                <div class="pp-l">Tanúsított</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tech-cards">
+      <div class="tc rv">
+        <div class="tc-n">// 01</div>
+        <div class="tc-ttl">Passzívház Rendszer</div>
+        <p class="tc-desc">Tűzálló, vízálló, rothadásmentes, rovar- és termeszálló. Szerkezetileg nem tartalmaz szerves anyagot.</p>
+      </div>
+      <div class="tc rv d1">
+        <div class="tc-n">// 02</div>
+        <div class="tc-ttl">SIP Panel Falszerkezet</div>
+        <p class="tc-desc">Strukturált, gördítő SIP panelekből felépített falszerkezet. Gyors montázs, precíz illesztés, minimális hőveszteség.</p>
+      </div>
+      <div class="tc rv d2">
+        <div class="tc-n">// 03</div>
+        <div class="tc-ttl">Szeglemezes Tetőszerkezet</div>
+        <p class="tc-desc">ÉMI minősített, CE jelöléssel ellátott, saját gyártói üzemből. Gyors és pontos szerelés helyszínen.</p>
+      </div>
+      <div class="tc rv d3">
+        <div class="tc-n">// 04</div>
+        <div class="tc-ttl">Thermikus Burok</div>
+        <p class="tc-desc">PIR hab homlokzati szigetelés, üveggyapjú légrésszigetelés, grafitos lábazatszigetelés. Hézagmentes rendszer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ STATS ════ -->
+<div class="stats-sec">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat rv">
+        <div class="stat-n"><span class="counter" data-t="100">0</span><span class="red">+</span></div>
+        <div class="stat-l">Átadott ház</div>
+      </div>
+      <div class="stat rv d1">
+        <div class="stat-n" style="color:var(--red)">A<span style="font-size:0.65em">+++</span></div>
+        <div class="stat-l">Energiaosztály</div>
+      </div>
+      <div class="stat rv d2">
+        <div class="stat-n"><span class="counter" data-t="50">0</span><span class="red">+</span></div>
+        <div class="stat-l">Típusterv variáció</div>
+      </div>
+      <div class="stat rv d3">
+        <div class="stat-n"><span class="counter" data-t="10">0</span><span class="red">+</span></div>
+        <div class="stat-l">Év tapasztalat</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ BENEFITS ════ -->
+<section class="ben-sec sec" id="elonyok">
+  <div class="wrap">
+    <div class="ben-hdr">
+      <div class="sec-num rv" style="line-height:1;margin-top:-8px">02</div>
+      <div class="ben-hdr-r rv d1">
+        <div class="tag tag-red">Miért válasszon SIP panelt?</div>
+        <h2 class="h2 display" style="margin-top:10px">A legokosabb<br>döntés.</h2>
+        <p class="lead">Hat érv, amely miatt a SIP panel ház a racionális választás — most és húsz év múlva is.</p>
+      </div>
+    </div>
+    <div class="ben-grid">
+      <div class="ben-card rv" data-n="01">
+        <span class="ben-ico">🔥</span>
+        <div class="ben-ttl">Tűzálló szerkezet</div>
+        <p class="ben-desc">REI 60 tűzállóság, az MSZ EN szabvány szerint. MgO tábla 1300°C-on sem gyullad meg, mérgező gázt nem bocsát ki.</p>
+      </div>
+      <div class="ben-card rv d1" data-n="02">
+        <span class="ben-ico">💧</span>
+        <div class="ben-ttl">Vízálló, penészálló</div>
+        <p class="ben-desc">A szerkezet nem tartalmaz szerves anyagot, ezért gombák és penész nem telepednek meg. Tartósan száraz falak.</p>
+      </div>
+      <div class="ben-card rv d2" data-n="03">
+        <span class="ben-ico">⚡</span>
+        <div class="ben-ttl">A+++ energiaosztály</div>
+        <p class="ben-desc">Passzívház szintű hővédelem. A grafitos EPS mag 0.14 W/m²K hőátbocsátási értéket biztosít — a fűtési számla drámaian csökken.</p>
+      </div>
+      <div class="ben-card rv" data-n="04">
+        <span class="ben-ico">🏗️</span>
+        <div class="ben-ttl">Saját gyártás</div>
+        <p class="ben-desc">Minden panel saját gyártói üzemből kerül ki. Nincs közvetítő, nincs ismeretlen minőség — a minőség irányítása a mi kezünkben van.</p>
+      </div>
+      <div class="ben-card rv d1" data-n="05">
+        <span class="ben-ico">🛡️</span>
+        <div class="ben-ttl">Fix ár, garancia</div>
+        <p class="ben-desc">Szerződéskötéstől a kulcsátadásig fix árgarancia. Nincs rejtett díj, nincs meglepetés — az ár az ár.</p>
+      </div>
+      <div class="ben-card rv d2" data-n="06">
+        <span class="ben-ico">⏱️</span>
+        <div class="ben-ttl">Gyors kivitelezés</div>
+        <p class="ben-desc">A szerkezetkész ház 6–8 hét alatt elkészül. Kulcsrakész átadás néhány hónapon belül — nem évek alatt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PROCESS ════ -->
+<section class="proc-sec sec" id="folyamat">
+  <div class="wrap">
+    <div class="proc-hdr">
+      <div class="sec-num rv" style="line-height:1;margin-top:-8px">03</div>
+      <div class="rv d1">
+        <div class="tag tag-red">Hogyan épül fel az otthona?</div>
+        <h2 class="h2 display" style="margin-top:10px">6 lépés a<br>kulcsátadásig.</h2>
+      </div>
+    </div>
+    <div class="steps-grid">
+      <div class="step rv">
+        <div class="step-n">01</div>
+        <div class="step-ttl">Konzultáció</div>
+        <p class="step-desc">Igényfelmérés, telekbejárás, előzetes árajánlat. Kötelezettség nélkül, ingyenesen.</p>
+      </div>
+      <div class="step rv d1">
+        <div class="step-n">02</div>
+        <div class="step-ttl">Tervezés</div>
+        <p class="step-desc">Egyedi vagy típusterv véglegesítése. Engedélyezési terv elkészítése és benyújtása.</p>
+      </div>
+      <div class="step rv d2">
+        <div class="step-n">03</div>
+        <div class="step-ttl">Szerződés</div>
+        <p class="step-desc">Fix árú szerződés, rögzített ütemtervvel. Rejtett díjak nélkül — amit megbeszéltünk, az érvényes.</p>
+      </div>
+      <div class="step rv d3">
+        <div class="step-n">04</div>
+        <div class="step-ttl">Gyártás</div>
+        <p class="step-desc">SIP panelek és tetőszerkezet legyártása saját üzemünkben. Folyamatos minőség-ellenőrzés.</p>
+      </div>
+      <div class="step rv d4">
+        <div class="step-n">05</div>
+        <div class="step-ttl">Kivitelezés</div>
+        <p class="step-desc">Panelek felszerelése, burkolás, installációk. A mi csapatunk, a mi felelősségünk.</p>
+      </div>
+      <div class="step rv d5">
+        <div class="step-n">06</div>
+        <div class="step-ttl">Kulcsátadás</div>
+        <p class="step-desc">Szerkezetkész vagy kulcsrakész — az Ön döntése. Teljes körű garancia és utógondozás.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ HOUSES ════ -->
+<section class="houses-sec sec" id="tipushazak">
+  <div class="wrap">
+    <div class="houses-hdr">
+      <div class="houses-hdr-l">
+        <div class="sec-num rv" style="line-height:0.8;display:inline-block;margin-right:24px;vertical-align:middle">04</div>
+        <div style="display:inline-block;vertical-align:middle" class="rv d1">
+          <div class="tag tag-red">Típusházak</div>
+          <h2 class="h2 display" style="margin-top:8px">50+ terv,<br>készen áll.</h2>
+        </div>
+      </div>
+      <a href="https://gvgroup.hu/sip-mintahazak/" class="btn btn-out rv d2" target="_blank" rel="noopener">Összes típusterv →</a>
+    </div>
+
+    <div class="house-grid">
+      <div class="hcard rv">
+        <img src="https://gvgroup.hu/wp-content/uploads/2023/04/sp1-scaled.jpg"
+             alt="SIP ház 80 m² – GV Group" class="hcard-img" loading="lazy" width="600" height="450"
+             onerror="this.src='https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=600&q=70'">
+        <div class="hcard-body">
+          <div class="hcard-name">Compact 78</div>
+          <div class="hcard-meta">
+            <span>⬜ 78 m²</span>
+            <span>🚪 2+1 szoba</span>
+            <span>⚡ A+++</span>
+          </div>
+          <a href="https://gvgroup.hu/sip-mintahazak/" class="hcard-link" target="_blank" rel="noopener">Részletek →</a>
+        </div>
+      </div>
+      <div class="hcard rv d1">
+        <img src="https://gvgroup.hu/wp-content/uploads/2023/04/sp2-scaled.jpg"
+             alt="SIP ház 95 m² – GV Group" class="hcard-img" loading="lazy" width="600" height="450"
+             onerror="this.src='https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=70'">
+        <div class="hcard-body">
+          <div class="hcard-name">Starter 95</div>
+          <div class="hcard-meta">
+            <span>⬜ 95 m²</span>
+            <span>🚪 3 szoba</span>
+            <span>⚡ A+++</span>
+          </div>
+          <a href="https://gvgroup.hu/sip-mintahazak/" class="hcard-link" target="_blank" rel="noopener">Részletek →</a>
+        </div>
+      </div>
+      <div class="hcard rv d2">
+        <img src="https://gvgroup.hu/wp-content/uploads/2023/04/sp3-scaled.jpg"
+             alt="SIP ház 115 m² – GV Group" class="hcard-img" loading="lazy" width="600" height="450"
+             onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=70'">
+        <div class="hcard-body">
+          <div class="hcard-name">Family 115</div>
+          <div class="hcard-meta">
+            <span>⬜ 115 m²</span>
+            <span>🚪 4 szoba</span>
+            <span>⚡ A+++</span>
+          </div>
+          <a href="https://gvgroup.hu/sip-mintahazak/" class="hcard-link" target="_blank" rel="noopener">Részletek →</a>
+        </div>
+      </div>
+      <div class="hcard rv d3">
+        <img src="https://gvgroup.hu/wp-content/uploads/2023/04/sp4-scaled.jpg"
+             alt="SIP ház 140 m² – GV Group" class="hcard-img" loading="lazy" width="600" height="450"
+             onerror="this.src='https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&fit=crop&w=600&q=70'">
+        <div class="hcard-body">
+          <div class="hcard-name">Premium 140</div>
+          <div class="hcard-meta">
+            <span>⬜ 140 m²</span>
+            <span>🚪 4+1 szoba</span>
+            <span>⚡ A+++</span>
+          </div>
+          <a href="https://gvgroup.hu/sip-mintahazak/" class="hcard-link" target="_blank" rel="noopener">Részletek →</a>
+        </div>
+      </div>
+      <div class="hcard rv">
+        <img src="https://gvgroup.hu/wp-content/uploads/2023/04/sp5-scaled.jpg"
+             alt="SIP ház 160 m² – GV Group" class="hcard-img" loading="lazy" width="600" height="450"
+             onerror="this.src='https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=600&q=70'">
+        <div class="hcard-body">
+          <div class="hcard-name">Villa 160</div>
+          <div class="hcard-meta">
+            <span>⬜ 160 m²</span>
+            <span>🚪 5 szoba</span>
+            <span>⚡ A+++</span>
+          </div>
+          <a href="https://gvgroup.hu/sip-mintahazak/" class="hcard-link" target="_blank" rel="noopener">Részletek →</a>
+        </div>
+      </div>
+      <div class="hcard rv d1">
+        <img src="https://gvgroup.hu/wp-content/uploads/2023/04/sp6-scaled.jpg"
+             alt="SIP emelet ház – GV Group" class="hcard-img" loading="lazy" width="600" height="450"
+             onerror="this.src='https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=600&q=70'">
+        <div class="hcard-body">
+          <div class="hcard-name">Duplex 140+80</div>
+          <div class="hcard-meta">
+            <span>⬜ 220 m²</span>
+            <span>🚪 5+1 szoba</span>
+            <span>⚡ A+++</span>
+          </div>
+          <a href="https://gvgroup.hu/sip-mintahazak/" class="hcard-link" target="_blank" rel="noopener">Részletek →</a>
+        </div>
+      </div>
+      <div class="hcard rv d2">
+        <img src="https://gvgroup.hu/wp-content/uploads/2023/04/sp7-scaled.jpg"
+             alt="SIP ház nyeregtetős – GV Group" class="hcard-img" loading="lazy" width="600" height="450"
+             onerror="this.src='https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=600&q=70'">
+        <div class="hcard-body">
+          <div class="hcard-name">Classic 108</div>
+          <div class="hcard-meta">
+            <span>⬜ 108 m²</span>
+            <span>🚪 3+1 szoba</span>
+            <span>⚡ A+++</span>
+          </div>
+          <a href="https://gvgroup.hu/sip-mintahazak/" class="hcard-link" target="_blank" rel="noopener">Részletek →</a>
+        </div>
+      </div>
+      <div class="hcard rv d3" style="background:var(--ink)">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:220px;gap:16px;padding:32px">
+          <div style="font-family:var(--serif);font-weight:900;font-size:3rem;color:var(--red);line-height:1">50+</div>
+          <div style="font-family:var(--mono);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.5);text-align:center">Típusterv variáció<br>egyedi igény szerint is</div>
+          <a href="https://gvgroup.hu/sip-mintahazak/" class="btn btn-out-w" target="_blank" rel="noopener" style="font-size:0.75rem;padding:10px 18px">Összes terv →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ REFERENCES ════ -->
+<section class="refs-sec sec" id="referenciak">
+  <div class="wrap">
+    <div class="refs-inner">
+      <div class="refs-left">
+        <div class="tag">05 · Referenciák</div>
+        <h2 class="h2 display" style="margin-top:12px;color:var(--bg)">Nem<br>ígérjük —<br>megmutatjuk.</h2>
+        <div class="rule" style="margin:32px 0"></div>
+        <p class="refs-quote rv" style="opacity:0;transform:translateY(20px)">"Pontosan annyit fizettünk, amennyit a szerződés tartalmazott. Egyetlen forint sem volt több."</p>
+        <p class="refs-desc">Debrecen, Miskolc, Nyíregyháza, Hajdú-Bihar — Kelet-Magyarország minden szegletében megépítettük azt, amit megígértünk. Kulcsrakész, fix áron, határidőn belül.</p>
+        <div class="refs-loc-list">
+          <div class="ref-loc">Debrecen és vonzáskörzete</div>
+          <div class="ref-loc">Miskolc · Nyíregyháza</div>
+          <div class="ref-loc">Hajdú-Bihar megye</div>
+          <div class="ref-loc">Kelet-Magyarország</div>
+        </div>
+        <a href="https://gvgroup.hu/referenciak/" class="btn btn-out-w" target="_blank" rel="noopener" style="margin-top:36px">Összes referencia →</a>
+      </div>
+      <div class="refs-right rv d2">
+        <div class="rimg-w">
+          <img src="https://gvgroup.hu/wp-content/uploads/2024/04/gvg-ref1.jpg"
+               alt="SIP ház referencia – GV Group" loading="lazy" width="600" height="800"
+               onerror="this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=70'">
+        </div>
+        <div class="rimg-w">
+          <img src="https://gvgroup.hu/wp-content/uploads/2024/04/gvg-ref2.jpg"
+               alt="SIP ház referencia – GV Group" loading="lazy" width="400" height="350"
+               onerror="this.src='https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=400&q=70'">
+        </div>
+        <div class="rimg-w">
+          <img src="https://gvgroup.hu/wp-content/uploads/2024/04/gvg-ref3.jpg"
+               alt="SIP ház referencia – GV Group" loading="lazy" width="400" height="350"
+               onerror="this.src='https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=400&q=70'">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CERTIFICATES ════ -->
+<section class="cert-sec sec">
+  <div class="wrap">
+    <div class="cert-hdr rv">
+      <div class="tag tag-red">06 · Tanúsítványok</div>
+      <h2 class="h2 display" style="margin-top:10px">Minden elem<br>engedélyezett.</h2>
+      <div class="rule" style="margin-top:24px"></div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card rv">
+        <span class="cert-ico">🏛️</span>
+        <div class="cert-ttl">ÉMI Engedély</div>
+        <p class="cert-desc">Magyar Építésügyi Minőségellenőrző Intézet által tanúsított falrendszer. Megfelelőségi nyilatkozattal.</p>
+      </div>
+      <div class="cert-card rv d1">
+        <span class="cert-ico">🇪🇺</span>
+        <div class="cert-ttl">CE Jelölés</div>
+        <p class="cert-desc">Európai Műszaki Értékelés alapján CE jelöléssel ellátott termék. Az EU piacon forgalmazható.</p>
+      </div>
+      <div class="cert-card rv d2">
+        <span class="cert-ico">🔥</span>
+        <div class="cert-ttl">Tűzállósági Teszt</div>
+        <p class="cert-desc">REI 60 tűzállóság igazolva. Az MgO tábla 1300°C-on 180 percig nem gyullad meg.</p>
+      </div>
+      <div class="cert-card rv d3">
+        <span class="cert-ico">⚡</span>
+        <div class="cert-ttl">Energetikai Tanúsítvány</div>
+        <p class="cert-desc">A+++ energiaosztály dokumentálva. Az épületenergetikai számítás alapján passzívház szintű teljesítmény.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CTA ════ -->
+<section class="cta-sec">
+  <div class="cta-inner">
+    <div class="tag rv">Azonnali ajánlatkérés</div>
+    <h2 class="cta-h2 rv d1">Fix árat<br>adunk.</h2>
+    <p class="cta-desc rv d2">
+      Konzultáció, előzetes árbecslés, kötelezettség nélkül. Mondja el az igényeit — mi megmondjuk, mennyibe kerül. Pontosan.
+    </p>
+    <div class="cta-btns rv d3">
+      <a href="tel:+36302699018" class="btn btn-fill" style="background:var(--bg);color:var(--ink);border-color:var(--bg)">Hívjon most</a>
+      <a href="https://gvgroup.hu/kapcsolat-elerhetoseg/" class="btn btn-out-w" target="_blank" rel="noopener">Írjon nekünk →</a>
+    </div>
+    <a href="tel:+36302699018" class="cta-tel rv d4">
+      <span class="cta-tel-ico">📞</span>+36 30 269 9018
+    </a>
+  </div>
+</section>
+
+<!-- ════ CONTACT STRIP ════ -->
+<div class="contact-strip">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="citem">
+        <div class="citem-lbl">Telephely</div>
+        <div class="citem-val">4031 Debrecen<br>Bartók Béla u. 61.</div>
+      </div>
+      <div class="citem">
+        <div class="citem-lbl">Elérhetőség</div>
+        <div class="citem-val">
+          <a href="tel:+36302699018">+36 30 269 9018</a><br>
+          <a href="https://gvgroup.hu" target="_blank" rel="noopener">gvgroup.hu</a>
+        </div>
+      </div>
+      <div class="citem">
+        <div class="citem-lbl">Nyitvatartás</div>
+        <div class="citem-val">H–P: 08:00–16:00<br>Szo: 08:00–12:00</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ FOOTER ════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-logo">SIP<span>HAZ</span>.hu</div>
+      <ul class="footer-links">
+        <li><a href="#technologia">Technológia</a></li>
+        <li><a href="#elonyok">Előnyök</a></li>
+        <li><a href="#tipushazak">Típusházak</a></li>
+        <li><a href="#referenciak">Referenciák</a></li>
+        <li><a href="https://gvgroup.hu/impresszum/" target="_blank" rel="noopener">Impresszum</a></li>
+        <li><a href="https://gvgroup.hu/adatkezelesi-tajekoztato/" target="_blank" rel="noopener">Adatvédelem</a></li>
+      </ul>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/gvgroup.hu" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+        <a href="https://www.youtube.com/@gvgrouphu" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+      </div>
+      <div class="footer-copy">© GV Group Befektető Kft. 2014–2026. Minden jog fenntartva. · Cg.: 09-09-026901 · SIPHAZ.hu</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── NAV SCROLL ─────────────────────────── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── MOBILE NAV ─────────────────────────── */
+const ham = document.getElementById('ham');
+const mobNav = document.getElementById('mobNav');
+ham.addEventListener('click', () => {
+  mobNav.classList.toggle('open');
+  const spans = ham.querySelectorAll('span');
+  if (mobNav.classList.contains('open')) {
+    spans[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
+  } else {
+    spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+  }
+});
+function closeMob() {
+  mobNav.classList.remove('open');
+  ham.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+}
+
+/* ── SCROLL REVEAL ──────────────────────── */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* ── PANEL ANIMATION ────────────────────── */
+const pviz = document.getElementById('pviz');
+const pvizObs = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    setTimeout(() => document.getElementById('pl1').classList.add('vis'), 100);
+    setTimeout(() => document.getElementById('pl2').classList.add('vis'), 500);
+    setTimeout(() => document.getElementById('pl3').classList.add('vis'), 900);
+    pvizObs.disconnect();
+  }
+}, { threshold: 0.3 });
+if (pviz) pvizObs.observe(pviz);
+
+/* ── COUNTER ANIMATION ──────────────────── */
+function animateCounter(el, target, duration) {
+  let start = 0;
+  const step = (ts) => {
+    if (!start) start = ts;
+    const progress = Math.min((ts - start) / duration, 1);
+    el.textContent = Math.floor(progress * target);
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target;
+  };
+  requestAnimationFrame(step);
+}
+const cio = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const target = parseInt(e.target.dataset.t);
+      animateCounter(e.target, target, 1500);
+      cio.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(el => cio.observe(el));
+
+/* ── REFS QUOTE REVEAL ──────────────────── */
+const quoteEl = document.querySelector('.refs-quote');
+if (quoteEl) {
+  const qio = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      quoteEl.style.transition = 'opacity 1s ease, transform 1s ease';
+      quoteEl.style.opacity = '1';
+      quoteEl.style.transform = 'none';
+      qio.disconnect();
+    }
+  }, { threshold: 0.3 });
+  qio.observe(quoteEl);
+}
+</script>
+
+</body>
+</html>
